@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nightshard Studio — 3D Artist &amp; Animator</title>
+<meta name="description" content="Explore stylized 3D creatures, characters and vehicles for Roblox. View model studies and watch the Nightshard Studio animation reel.">
+<meta name="theme-color" content="#08080b">
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body id="home">
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4.3Q5 1.7 7.4 3l13 7.6q2 1.4 0 2.8L7.4 21Q5 22.4 5 19.7Z"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
+</defs></svg>
+<header><div class="wrap bar">
+<a class="brand" href="#home"><img src="mark.svg" alt="">Nightshard Studio</a>
+<nav aria-label="Main"><a href="#home" aria-current="location">Home</a><a href="#work">Work</a><a href="#about">About</a></nav>
+<button class="reel" id="watch"><svg><use href="#play"/></svg>Showreel</button>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div class="wrap stage">
+<div class="art"><img src="hero-heli.webp" fetchpriority="high" alt="Void Helicopter, a faceted black helicopter with violet lighting"></div>
+<div class="intro">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 22 6.5v11L12 23 2 17.5v-11zM2 6.5l10 5.6 10-5.6M12 12v11M7 4l10 5.4" /></svg>Roblox portfolio</div>
+<h1 id="title">3D Artist &amp;<br><span>Animator.</span></h1>
+<p>I create stylized vehicles, characters, creatures, and props for Roblox.</p>
+<a class="cta" href="#work"><svg><use href="#grid"/></svg>Explore work</a>
+</div>
+<button class="feature" id="featured" aria-label="Open Void Helicopter project">Void Helicopter<svg><use href="#expand"/></svg></button>
+</div>
+</section>
+<section id="work" class="wrap projects">
+<div class="row"><h2>Selected work</h2>
+<div class="filters" role="group" aria-label="Filter projects">
+<button aria-pressed="true">All</button><button aria-pressed="false">Creatures</button><button aria-pressed="false">Characters</button><button aria-pressed="false">Vehicles</button><button aria-pressed="false">Props</button>
+</div></div>
+<div id="gallery"></div>
+</section>
+<section id="about"><div class="wrap about">
+<div><h2>About <span>Nightshard Studio</span></h2>
+<p>I build models in Blender for Roblox, from crystal-covered creatures to low-slung sports cars. I like to give each model a shape you can recognize from across a game map.</p>
+<p>For the Void Crown, I repeated the pointed shape of the crystals in the band and pendants. On each model page, you can drag a divider to see how much of each shape comes from the model itself.</p>
+<button id="replay" class="cta"><svg><use href="#play"/></svg>Watch showreel</button></div>
+<img loading="lazy" src="about-crown.webp" alt="Void Crown with violet crystals and hanging pendants">
+</div>
+<div class="wrap me-stats" aria-label="At a glance">
+<div><b>22</b><span>models</span></div>
+<div><b>13</b><span>animations</span></div>
+<div><b>290+</b><span>studio renders</span></div>
+<div><b>4</b><span>categories</span></div>
+</div></section>
+</main>
+<footer class="wrap"><a class="brand" href="#home"><img src="mark.svg" alt="">Nightshard Studio</a><a href="#home">Back to top</a></footer>
+<article id="study" hidden aria-label="Project viewer"></article>
+</body>
+</html>

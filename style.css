@@ -278,3 +278,8 @@ select:focus-visible,select:hover{outline:1px solid var(--accent)}
 /* Cards: every thumbnail is made at the card's exact shape, so show it whole - no fades, no matte */
 #gallery .card .picture img{object-fit:cover;object-position:50% 50%;mask-image:none;-webkit-mask-image:none;background:none}
 #gallery .card .picture::before{display:none}
+
+/* copyright line in the footer */
+footer{gap:1rem;flex-wrap:wrap}
+footer .rights{color:#8f8d9c;font-size:.86rem}
+@media(max-width:740px){footer{justify-content:center;text-align:center}footer .rights{order:3;width:100%}}

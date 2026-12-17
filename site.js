@@ -232,3 +232,8 @@ document.addEventListener('keydown',e=>{
 })
 route()
 
+
+/* hero video: respect reduced-motion, pause when off screen */
+;(()=>{const v=document.querySelector('.hero-video');if(!v)return
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();return}
+  new IntersectionObserver(([e])=>{e.isIntersecting?v.play().catch(()=>{}):v.pause()},{threshold:.1}).observe(v)})()

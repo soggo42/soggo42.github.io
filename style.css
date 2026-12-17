@@ -286,3 +286,6 @@ footer .rights{color:#8f8d9c;font-size:.86rem}
 footer .brand,footer>a:last-child{flex-shrink:0;white-space:nowrap}
 footer .rights{min-width:0}
 @media(max-width:900px){footer{justify-content:space-between}footer .rights{order:3;width:100%;text-align:center}}
+
+/* cinematic hero video (rendered in Blender) */
+.art .hero-video{display:block;width:100%;height:auto;aspect-ratio:1180/830;object-fit:cover;mix-blend-mode:screen;mask-image:linear-gradient(to bottom,transparent,#000 9%,#000 84%,transparent 99%);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 9%,#000 84%,transparent 99%)}

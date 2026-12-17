@@ -283,3 +283,6 @@ select:focus-visible,select:hover{outline:1px solid var(--accent)}
 footer{gap:1rem;flex-wrap:wrap}
 footer .rights{color:#8f8d9c;font-size:.86rem}
 @media(max-width:740px){footer{justify-content:center;text-align:center}footer .rights{order:3;width:100%}}
+footer .brand,footer>a:last-child{flex-shrink:0;white-space:nowrap}
+footer .rights{min-width:0}
+@media(max-width:900px){footer{justify-content:space-between}footer .rights{order:3;width:100%;text-align:center}}

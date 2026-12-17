@@ -20,7 +20,7 @@ const projects = [
  model('strike','Void Strike','Vehicles','A narrow, angular jet with swept wings and glowing violet edges. The rear view shows the paired fins.',{Rear:'rear'}),
  car('sport','Rare Sports Car','#bc8aff','Rare','Wide wheel arches and a high rear wing frame the purple body. The flat panels keep the silhouette clear at a distance.',{},{Rear:'rear'}),
  car('lime','Lime Rally Hatchback','#acfb63','Rally','A hood scoop, square lamps, and a dark spoiler give this compact hatchback a rally profile. The cabin continues the simple shapes of the exterior.',{},{Rear:'rear',Interior:'zoom'}),
- model('cargo','Cargo Container','Props','A corrugated turquoise container with double doors. Switch views to see the interior and the door detailing.',{Open:'open',Doors:'doors'},false),
+ model('cargo','Cargo Container','Props','A corrugated turquoise container with double doors. Switch views to see the interior and the door detailing.',{Open:'open',Doors:'doors'}),
  car('jeep','Rare Offroad Jeep','#ff7066','Rare','Red trim picks out the squared hood and roof lights. The large tires sit outside the narrow cabin.',{},{Rear:'rear',Interior:'zoom'}),
  model('minigun','Void Minigun','Props','A science-fiction game prop in dark purple with floating crystals and luminous rings.',{}),
 ]

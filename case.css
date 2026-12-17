@@ -1,0 +1,58 @@
+/* Project review pages (vault.html, regency.html). Loaded after style.css. */
+.case{--accent:#ff8a2a;--panel:#111116;--rule:#ffffff1c}
+.case main{padding-bottom:5rem}
+.case .reel svg{color:var(--accent)}
+.case nav a[aria-current]{color:var(--accent)}
+
+.case-top{padding-top:clamp(2.6rem,5vw,4.6rem)}
+.case .eyebrow{color:var(--accent);font-size:.8rem;letter-spacing:.18em}
+.case h1{font:700 clamp(3.2rem,8.4vw,7.6rem)/.98 Space,Arial,sans-serif;letter-spacing:-.055em;margin:1.1rem 0 1.3rem;text-wrap:balance}
+.case .lead{font-size:clamp(1.05rem,1.45vw,1.3rem);color:#cfcdd8;max-width:56ch;margin:0;letter-spacing:-.01em}
+.jump{display:flex;flex-wrap:wrap;gap:.6rem 1.9rem;margin:1.9rem 0 2.4rem}
+.jump a{color:#b9b8c4;font-weight:500;font-size:.95rem;border-bottom:1px solid transparent;padding-bottom:2px}
+.jump a:hover{color:#fff;border-color:var(--accent)}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:.4rem;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.facts div{background:#0c0c11;padding:1.05rem 1.3rem 1.15rem}
+.facts small{display:block;color:#8f8d9c;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.facts b{display:block;white-space:nowrap;font:600 clamp(1.15rem,1.55vw,1.6rem)/1.15 Space,Arial,sans-serif;letter-spacing:-.035em;margin-top:.35rem}
+
+.case section{margin-top:clamp(3.4rem,6vw,5.6rem)}
+.case h2{font:700 clamp(1.9rem,3.4vw,3.3rem)/1.05 Space,Arial,sans-serif;letter-spacing:-.045em;margin:0;padding-top:1.6rem;border-top:1px solid var(--rule)}
+.case h2 em{font-style:normal;color:var(--accent);font-size:.42em;letter-spacing:.12em;vertical-align:.55em;margin-right:.9em;font-family:Inter,Arial,sans-serif;font-weight:650}
+.case section>p{color:#bdbbc9;max-width:68ch;margin:.9rem 0 1.6rem}
+.case section>p a,.case td a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+
+.shot{margin:1rem 0 0;background:var(--panel);border-radius:14px;overflow:hidden;min-width:0}
+.shot>a{display:block;overflow:hidden}
+.shot img,.shot video{width:100%;display:block;aspect-ratio:2.08;object-fit:cover;background:#0b0b0f}
+.shot>a img{transition:filter .25s}
+.shot>a:hover img{filter:brightness(1.07)}
+.shot figcaption{display:flex;justify-content:space-between;gap:1rem;padding:.75rem 1.05rem .85rem;font-size:.93rem;color:#d9d7e2}
+.shot figcaption span{color:#d9d7e2}
+.shot figcaption span:last-child{color:#8f8d9c;white-space:nowrap}
+.shot figcaption i{font-style:normal;color:var(--accent);margin-right:.55rem;font-variant-numeric:tabular-nums}
+.note{color:#8f8d9c;font-size:.88rem;margin:.7rem 0 0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem}
+.film{position:relative}
+.film video{aspect-ratio:auto}
+
+.spec{width:100%;border-collapse:collapse;margin-top:1.4rem;font-size:.97rem}
+.spec th,.spec td{text-align:left;vertical-align:top;padding:.95rem .9rem .95rem 0;border-bottom:1px solid var(--rule)}
+.spec th{color:var(--accent);font-weight:600;width:11rem;white-space:nowrap}
+.spec td{color:#d4d2dc}
+
+.next{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(1.2rem,3vw,2.6rem);margin-top:clamp(3.6rem,6vw,5.6rem);padding-top:1.6rem;border-top:1px solid var(--rule)}
+.next img{border-radius:14px;width:100%;aspect-ratio:1.4;object-fit:cover;transition:filter .25s}
+.next:hover img{filter:brightness(1.07)}
+.next small{color:var(--accent);letter-spacing:.16em;text-transform:uppercase;font-weight:650;font-size:.78rem}
+.next strong{display:block;font:700 clamp(2rem,4.2vw,3.8rem)/1 Space,Arial,sans-serif;letter-spacing:-.05em;margin:.6rem 0 .8rem}
+.next span{color:#bdbbc9}
+.next b{display:inline-block;margin-top:1.1rem;color:#fff;border-bottom:1px solid var(--accent);padding-bottom:2px;font-weight:600}
+
+@media(max-width:760px){
+  .pair{grid-template-columns:1fr}
+  .spec th{width:auto;white-space:normal;padding-right:.7rem}
+  .next{grid-template-columns:1fr}
+  .shot figcaption{font-size:.86rem}
+}

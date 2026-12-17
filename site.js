@@ -1,6 +1,8 @@
 const car=(key,name,accent,edition,text,pairs,views)=>({key,name,accent,edition,text,pairs,views,group:'Vehicles',motion:false})
 const model=(key,name,group,text,views={},motion=true)=>({key,name,group,text,views,motion})
 const projects = [
+ {...model('vault','Legendary Vault','Props','An animated crate-opening vault for revealing a legendary car.',{},true),page:'vault.html'},
+ {...car('regency','Regency Imperial','#e2c38c','Legendary','A full-size classic coupe with claret lacquer and gold wire wheels.',{},{}),page:'regency.html'},
  car('gt','Thunderstrike GT','#ff982c','Legendary','Orange light traces the lower edges of the bodywork and the wheel rims. The clay view shows the air channels that run from the front arches to the doors.',{Rear:'rear',Headlight:'light','Front wheel':'wheel'},{}),
  model('bow','Void Bow & Arrow','Props','A crystal bow and matching arrow. Small violet shards float around the curved silhouette.',{Arrow:'arrow',Crystal:'detail'}),
  model('crown','Void Crown','Props','Faceted amethyst spires rise above a band of dark metal. Chains drape between the points and catch the light as the crown wakes up.',{Crystal:'crystal',Chain:'chain'}),
@@ -80,8 +82,8 @@ for(const p of projects){
     item.style.setProperty('--matte',({guardian:'#19191b',reaper:'#010709',polearm:'#010709',lantern:'#010709',knight:'#100c18'})[p.key]||'#04020e')
   }
   if(['heli','strike','gt','minigun','cargo'].includes(p.key))item.classList.add('wide')
-  item.innerHTML='<div class="picture"><img loading="lazy" src="card-'+p.key+'.webp" alt="">'+(p.motion?'<svg aria-hidden="true"><use href="#play"/></svg>':'')+'</div><h3>'+p.name+'</h3><small>'+p.group.slice(0,-1)+(p.motion?' · Animation':' · Material comparison')+'</small>'
-  item.onclick=()=>visit(p,item)
+  item.innerHTML='<div class="picture"><img loading="lazy" src="card-'+p.key+'.webp" alt="">'+(p.motion?'<svg aria-hidden="true"><use href="#play"/></svg>':'')+'</div><h3>'+p.name+'</h3><small>'+p.group.slice(0,-1)+(p.page?' · Full breakdown':p.motion?' · Animation':' · Material comparison')+'</small>'
+  item.onclick=()=>p.page?location.href=p.page:visit(p,item)
   $('#gallery').append(item)
 }
 const filters=document.querySelectorAll('.filters button')
@@ -212,6 +214,7 @@ function route(){
   const path=location.hash.slice(1)
   if(path==='showreel')return renderStudy(null)
   const p=/^(car|model)\//.test(path)&&getProject(path.split('/')[1])
+  if(p&&p.page)return location.replace(p.page)
   if(p)return renderStudy(p)
   if(detail.hidden)return
   detail.querySelector('video')?.pause()

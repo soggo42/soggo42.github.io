@@ -1,8 +1,8 @@
 const car=(key,name,accent,edition,text,pairs,views)=>({key,name,accent,edition,text,pairs,views,group:'Vehicles',motion:false})
 const model=(key,name,group,text,views={},motion=true)=>({key,name,group,text,views,motion})
 const projects = [
- {...model('vault','Legendary Vault','Props','An animated crate-opening vault for revealing a legendary car.',{},true),page:'vault.html'},
- {...car('regency','Regency Imperial','#e2c38c','Legendary','A full-size classic coupe with claret lacquer and gold wire wheels.',{},{}),page:'regency.html'},
+ model('vault','Legendary Vault','Props','An armoured vault for revealing a legendary car. The emblem wakes, the locking ring lights up segment by segment, the doors swing open and the chamber lights up bay by bay. It then seals itself again and returns to standby. Turn the sound on in the animation.'),
+ car('regency','Regency Imperial','#e2c38c','Legendary','A full-size classic coupe with claret metallic lacquer, an ivory vinyl roof, gold pinstripes and gold wire wheels on whitewall tyres. The Legendary Vault was lit around this car.',{},{}),
  car('gt','Thunderstrike GT','#ff982c','Legendary','Orange light traces the lower edges of the bodywork and the wheel rims. The clay view shows the air channels that run from the front arches to the doors.',{Rear:'rear',Headlight:'light','Front wheel':'wheel'},{}),
  model('bow','Void Bow & Arrow','Props','A crystal bow and matching arrow. Small violet shards float around the curved silhouette.',{Arrow:'arrow',Crystal:'detail'}),
  model('crown','Void Crown','Props','Faceted amethyst spires rise above a band of dark metal. Chains drape between the points and catch the light as the crown wakes up.',{Crystal:'crystal',Chain:'chain'}),
@@ -26,6 +26,35 @@ const projects = [
  car('jeep','Rare Offroad Jeep','#ff7066','Rare','Red trim picks out the squared hood and roof lights. The large tires sit outside the narrow cabin.',{},{Rear:'rear',Interior:'zoom'}),
  model('minigun','Void Minigun','Props','A science-fiction game prop in dark purple with floating crystals and luminous rings.',{}),
 ]
+const details={
+ vault:{accent:'#ff8a2a',
+  viewList:[['','Front three-quarter'],['rear','Rear three-quarter'],['open','Doors open'],['lock','Lock assembly'],['side','Side insignia'],['interior','Interior']],
+  facts:[['Footprint','16 × 8 × 4 studs'],['Triangles','82,824'],['Materials','19 PBR'],['Open / close','3.6 s / 3.0 s'],['Effects','10 emitters'],['Sound','9 original cues']],
+  films:[{src:'vault',label:'Front view · open, reveal, hold, close',meta:'9.7 s · sound'},{src:'vault-sequence-34',label:'Three-quarter view · with optional camera shake',meta:'9.7 s · sound'}],
+  sections:[
+   {title:'Effects and sound',text:'Every effect is built to Roblox\u2019s own particle, beam and light rules, so the same timing carries straight into the game. Vapour vents from the seams when the seal breaks, warm light spills onto the floor and light shafts fill the chamber bay by bay. The reserved space for the car stays completely clear, and all nine sound cues are original.',
+    shots:[['vault-fx-activate','Activation · energy pulse around the emblem'],['vault-fx-vapour','Seal break · hydraulic vapour at the seams'],['vault-fx-reveal','Reveal · golden flash and light shafts'],['vault-fx-lock','Lock confirmation pulse']],pairs:true},
+   {title:'The reveal chamber',text:'Inside, a ceiling wash and amber side strips lead the eye to the crowned emblem on the rear wall. Diamond tread and flush floor inlays give the car a stage to sit on.',
+    shots:[['vault-entry','Approach through the door frame'],['vault-floor','Flush floor inlay'],['vault-emblem','Rear wall · crowned wing emblem'],['vault-reveal','Lighting test · the Regency Imperial at full scale']]}],
+  notes:[['Geometry','46 mesh objects, 82,824 triangles. The doors, locking rods and emblem are separate parts, so they can move on their own.'],
+   ['Materials','19 materials across nine PBR texture sets (eight at 2K, hardware at 1K), with emission masks for the light inserts.'],
+   ['Rig','Rigid part rig with true hinge pivots on both doors and separate pivots for the locking rods and emblem. Checked for collisions on every frame.'],
+   ['Animation','3.6 s opening and 3.0 s closing. The closing is its own animation, not the opening played backwards. Movement and lighting are separate tracks, baked frame by frame for Roblox.'],
+   ['Effects','10 particle emitters, 12 light beams and 3 lights. At most 41 particles are on screen at once, and everything resets cleanly on every cycle.'],
+   ['Sound','9 original cues, from activation hum to the final lock chime, each controllable on its own.']]},
+ regency:{
+  viewList:[['','Front three-quarter'],['rear','Rear three-quarter'],['side','Side profile'],['front','Front'],['back','Rear'],['top','Top']],
+  facts:[['Meshes','242'],['Triangles','69,176'],['Materials','28'],['Texture sets','3 × 2K PBR']],
+  sections:[
+   {title:'Surface details',text:'Three 2K texture sets carry the finish: coachwork, brightwork and wheels. The paint has a clear coat over a metallic base, the vinyl has a fine grain, and the lamp lenses have their own optical patterns.',
+    shots:[['regency-paint','Claret lacquer and gold lining'],['regency-vinyl','Ivory vinyl and glass seal'],['regency-wheel','Gold wire wheel and whitewall'],['regency-grille','Polished grille and bumper'],['regency-headlight','Ribbed front optics'],['regency-taillight','Segmented rear optics']],pairs:true},
+   {title:'Lighting checks',text:'The same finishes checked under bright daylight and in a dark studio.',shots:[['regency-day','Daylight'],['regency-dark','Dark studio']],pairs:true},
+   {title:'In the Legendary Vault',text:'The vault\u2019s chamber was lit and sized around this car at its original scale. <a href="#model/vault">See the vault open</a>.',shots:[['vault-reveal','Revealed inside the vault chamber']]}],
+  notes:[['Geometry','242 meshes, 69,176 triangles.'],['Materials','28 materials: claret lacquer, ivory vinyl, chrome and gold brightwork, glass, lenses, rubber.'],
+   ['Textures','Coachwork, Brightwork and Wheel sets at 2K: colour, metalness, roughness and normal, plus an emission mask for the lamps. Ready to use as Roblox SurfaceAppearance.'],
+   ['UVs','All four wheels share one texture set, the lens islands get extra resolution for their optical patterns, and no islands overlap by mistake.']]}
+}
+for(const p of projects)Object.assign(p,details[p.key]||{})
 const $ = selector => document.querySelector(selector)
 const extraViews={
   "gt": "front back left right top bottom",
@@ -55,6 +84,7 @@ const labels={front:'Front',back:'Back',left:'Left profile',right:'Right profile
 const getProject=key=>projects.find(p=>p.key===key)
 const reel=['heli','crown','bow','guardian','dragon','reaper'].map(getProject)
 function viewsFor(p){
+  if(p.viewList)return p.viewList.map(([id,label])=>({id,label,base:p.key+(id?'-'+id:''),compare:true}))
   const dragon=p.key==='dragon'||p.key==='violet'
   const names=new Map([['',p.pairs?'Front three-quarter':p.key==='reaver'?'Front':'Overview']])
   if(p.pairs)names.set('rear','Rear three-quarter')
@@ -72,6 +102,7 @@ function viewsFor(p){
     if(!names.has(id))names.set(id,dragon&&id==='back'?'Rear three-quarter':label)
   return Array.from(names,([id,label])=>({id,label,base:p.key+(id?'-'+id:''),compare:id!=='wire'}))
 }
+const cards={}
 for(const p of projects){
   const item=document.createElement('button')
   item.className='card'
@@ -82,8 +113,9 @@ for(const p of projects){
     item.style.setProperty('--matte',({guardian:'#19191b',reaper:'#010709',polearm:'#010709',lantern:'#010709',knight:'#100c18'})[p.key]||'#04020e')
   }
   if(['heli','strike','gt','minigun','cargo'].includes(p.key))item.classList.add('wide')
-  item.innerHTML='<div class="picture"><img loading="lazy" src="card-'+p.key+'.webp" alt="">'+(p.motion?'<svg aria-hidden="true"><use href="#play"/></svg>':'')+'</div><h3>'+p.name+'</h3><small>'+p.group.slice(0,-1)+(p.page?' · Full breakdown':p.motion?' · Animation':' · Material comparison')+'</small>'
-  item.onclick=()=>p.page?location.href=p.page:visit(p,item)
+  item.innerHTML='<div class="picture"><img loading="lazy" src="card-'+p.key+'.webp" alt="">'+(p.motion?'<svg aria-hidden="true"><use href="#play"/></svg>':'')+'</div><h3>'+p.name+'</h3><small>'+p.group.slice(0,-1)+(p.motion?' · Animation':' · Material comparison')+'</small>'
+  item.onclick=()=>visit(p,item)
+  cards[p.key]=item
   $('#gallery').append(item)
 }
 const filters=document.querySelectorAll('.filters button')
@@ -122,6 +154,28 @@ function backToWork(){
   if(history.state?.study&&from) history.back()
   else location.hash='work'
 }
+
+function caseBody(p,title,frames){
+  let n=0,sec=0
+  const shot=(base,label)=>'<figure class="shot"><a href="'+base+'.webp" target="_blank" rel="noopener" aria-label="Open '+label+' at full size in a new tab"><img loading="lazy" src="'+base+'.webp" alt="'+title+' \u2014 '+label+'"></a><figcaption><span><i>'+String(++n).padStart(2,'0')+'</i>'+label+'</span><span aria-hidden="true">\u2197</span></figcaption></figure>'
+  const lay=(list,pairs)=>{
+    if(pairs)return '<div class="pair">'+list.map(s=>shot(...s)).join('')+'</div>'
+    let h=shot(...list[0]),rest=list.slice(1),last=rest.length%2?rest.pop():null
+    if(rest.length)h+='<div class="pair">'+rest.map(s=>shot(...s)).join('')+'</div>'
+    return h+(last?shot(...last):'')
+  }
+  const section=(t,text,body)=>'<section class="caseSection"><h2><em>'+String(++sec).padStart(2,'0')+'</em>'+t+'</h2>'+(text?'<p>'+text+'</p>':'')+body+'</section>'
+  let h=p.facts?'<div class="facts">'+p.facts.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div>':''
+  const films=p.films||(p.motion?[{src:p.key,label:'Animation loop',meta:'Loop'}]:[])
+  if(films.length)h+=section('Animation',p.films?'Open, reveal, hold and close in one take. Sound is off by default \u2014 use the video controls to hear it.':'',
+    films.map((v,i)=>'<figure class="shot film"><video src="'+v.src+'.mp4" poster="'+v.src+'.webp" controls muted playsinline '+(p.films?'':'loop ')+'preload="none" aria-label="'+title+' \u2014 '+v.label+'"></video><figcaption><span><i>'+'ABCD'[i]+'</i>'+v.label+'</span><span>'+v.meta+'</span></figcaption></figure>').join(''))
+  h+=section('Studio renders','Open any image at full size in a new tab.',lay(frames.map(v=>[v.base,v.label])))
+  for(const s of p.sections||[])h+=section(s.title,s.text,lay(s.shots,s.pairs))
+  if(p.notes)h+=section('Build notes','','<table class="spec">'+p.notes.map(([k,v])=>'<tr><th>'+k+'</th><td>'+v+'</td></tr>').join('')+'</table>')
+  const next=projects[(projects.indexOf(p)+1)%projects.length]
+  h+='<a class="next" href="#'+(next.pairs?'car/':'model/')+next.key+'" data-key="'+next.key+'"><img loading="lazy" src="card-'+next.key+'.webp" alt=""><div><small>Next project</small><strong>'+next.name+'</strong><span>'+next.group.slice(0,-1)+(next.motion?' \u00b7 Animation':' \u00b7 Material comparison')+'</span></div></a>'
+  return h
+}
 function renderStudy(p){
   const isReel=!p
   const title=p?.name||'Animation showreel'
@@ -135,8 +189,16 @@ function renderStudy(p){
   const top='<div class="studyHeader"><div class="overline">'+category+' &nbsp; / &nbsp; '+(isReel?'Motion':'3D model')+'</div><button class="return">Back to work</button></div>'
   const heading='<div class="headline"><h1 tabindex="-1">'+title+'</h1>'+picker(slides)+'</div>'
   const controls='<div class="adjust"><div class="modes"><button data-value="100">Textured</button><button data-value="50">Compare</button><button data-value="0">Untextured</button>'+(p?.motion?'<button class="animation" aria-pressed="false"><svg aria-hidden="true"><use href="#play"/></svg>Animation</button>':'')+'</div><span>Drag the divider to compare finishes</span></div>'
-  const grid='<section class="detailSection"><div class="overline">Form</div><h2>Studio views</h2><p>Open any image at full size in a new tab.</p><div class="stills">'+frames.map(v=>'<a href="'+v.base+'.webp" target="_blank" rel="noopener" aria-label="Open '+v.label+' at full size in a new tab"><img loading="lazy" src="'+v.base+'.webp" alt="'+title+' — '+v.label+'"><span>'+v.label+'</span></a>').join('')+'</div></section>'
+  const grid=isReel?'':caseBody(p,title,frames)
   detail.innerHTML=top+heading+'<div class="frame"></div>'+controls+'<p class="copy"></p>'+(isReel?'':grid+'<button class="return">Back to work</button>')
+  detail.querySelectorAll('.next').forEach(a=>a.onclick=e=>{
+    e.preventDefault()
+    const next=getProject(a.dataset.key)
+    history.replaceState({study:true},'','#'+(next.pairs?'car/':'model/')+next.key)
+    if(from)from.card=cards[next.key]
+    detail.querySelectorAll('video').forEach(v=>v.pause())
+    renderStudy(next)
+  })
   detail.querySelectorAll('.return').forEach(b=>b.onclick=backToWork)
   const frame=detail.querySelector('.frame'),select=detail.querySelector('select'),adjust=detail.querySelector('.adjust')
   const modes=detail.querySelectorAll('[data-value]')
@@ -214,10 +276,9 @@ function route(){
   const path=location.hash.slice(1)
   if(path==='showreel')return renderStudy(null)
   const p=/^(car|model)\//.test(path)&&getProject(path.split('/')[1])
-  if(p&&p.page)return location.replace(p.page)
   if(p)return renderStudy(p)
   if(detail.hidden)return
-  detail.querySelector('video')?.pause()
+  detail.querySelectorAll('video').forEach(v=>v.pause())
   detail.hidden=true
   detail.replaceChildren()
   document.body.classList.remove('studying')
